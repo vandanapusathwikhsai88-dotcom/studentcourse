@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <title>Add Student</title>
+    <style>
+        body{font-family:Arial;background:linear-gradient(to right,#4facfe,#00f2fe);margin:0;padding:0}
+        .container{width:420px;margin:80px auto;background:white;padding:30px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.2)}
+        h2{text-align:center;margin-bottom:25px}
+        label{display:block;margin-top:10px;font-weight:bold}
+        input,select{width:100%;padding:12px;margin-top:6px;margin-bottom:15px;border:1px solid #ccc;border-radius:6px;font-size:14px}
+        button{width:100%;padding:12px;background:#007bff;color:white;border:none;border-radius:6px;font-size:16px;margin-top:10px}
+        button:hover{background:#0056b3}
+        .back{display:block;text-align:center;margin-top:15px;text-decoration:none;color:#333}
+        .select2-container--default .select2-selection--multiple{min-height:45px;border-radius:6px}
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Add / Edit Student</h2>
+
+    <form action="/save" method="post">
+
+        <input type="hidden" name="id" th:value="${student.id}">
+
+        <label>Name</label>
+        <input type="text" name="name" th:value="${student.name}" required>
+
+        <label>Age</label>
+        <input type="number" name="age" th:value="${student.age}" min="0" required>
+
+        <label>Courses</label>
+        <select id="courseSelect" name="courseIds" multiple required>
+            <option th:each="c : ${courses}"
+                    th:value="${c.id}"
+                    th:selected="${student.courses!=null and #lists.contains(student.courses,c)}"
+                    th:text="${c.courseName}">
+            </option>
+        </select>
+
+        <button type="submit">Save</button>
+
+    </form>
+
+    <a href="/students" class="back">← Back</a>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script>
+    $(document).ready(function(){
+        $('#courseSelect').select2({
+            placeholder:"Select Courses",
+            width:'100%'
+        });
+    });
+</script>
+
+</body>
+</html>
